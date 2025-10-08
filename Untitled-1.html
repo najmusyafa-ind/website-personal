@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pembayaran - Pesan Makanan</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#ffffff;--accent:#da7426;--muted:#7a7a8a}
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;background:var(--bg);color:#222}
+    .container{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,26,0.06)}
+    .menu-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #eee}
+    .menu-item:last-child{border-bottom:0}
+    .menu-left{display:flex;gap:12px;align-items:center}
+    .food-thumb{width:64px;height:48px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{border:0;background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #ddd;color:#333}
+    .qty{width:42px;height:36px;border-radius:8px;border:1px solid #e6e6e6;text-align:center}
+    .summary h3{margin:0 0 6px 0}
+    .line{display:flex;justify-content:space-between;margin:8px 0}
+    .muted{color:var(--muted);font-size:13px}
+    .total{font-weight:700;font-size:18px}
+    .payment-methods{display:flex;flex-direction:column;gap:8px}
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e5e5}
+    .pay-btn{width:100%;padding:12px;border-radius:10px;border:0;background:#2d9cdb;color:white;font-weight:700;cursor:pointer}
+    footer{margin-top:18px;text-align:center;color:#666;font-size:13px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr;}.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px">WM</div>
+      <div>
+        <h1>Pembayaran Pesanan - Warung bijiks</h1>
+        <div class="muted">Pilih menu, masukkan data pelanggan, lalu bayar</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">Menu</h2>
+
+        <!-- ITEM: Mie Goreng -->
+        <div class="menu-item" data-id="mie" data-price="18000">
+          <div class="menu-left">
+            <div class="food-thumb"><img src="https://www.ciputra.ac.id/wp-content/uploads/2017/12/4-5a24e7b17f5ef.jpg" height="50px" alt=""></div>
+            <div>
+              <div style="font-weight:700">Mie Goreng</div>
+              <div class="muted">Rp 18.000</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn ghost" data-action="decrease">-</button>
+            <input class="qty" type="number" min="0" value="0" data-qty />
+            <button class="btn" data-action="increase">+</button>
+          </div>
+        </div>
+
+        <!-- ITEM: Soto -->
+        <div class="menu-item" data-id="soto" data-price="20000">
+          <div class="menu-left">
+            <div class="food-thumb"><img src="https://asset-2.tribunnews.com/tribunnews/foto/bank/images/soto-ayam-bu-nik-pekunden.jpg" height="40px"></div>
+            <div>
+              <div style="font-weight:700">Soto</div>
+              <div class="muted">Rp 20.000</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn ghost" data-action="decrease">-</button>
+            <input class="qty" type="number" min="0" value="0" data-qty />
+            <button class="btn" data-action="increase">+</button>
+          </div>
+        </div>
+
+        <!-- ITEM: Gado-Gado -->
+        <div class="menu-item" data-id="gado" data-price="8000">
+          <div class="menu-left">
+            <div class="food-thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX8l3TOzy6odZ6-ikNbftnvVAsLRslR-3GLw&s" height="70px"></div>
+            <div>
+              <div style="font-weight:700">Gado-Gado</div>
+              <div class="muted">Rp 8.000</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn ghost" data-action="decrease">-</button>
+            <input class="qty" type="number" min="0" value="0" data-qty />
+            <button class="btn" data-action="increase">+</button>
+          </div>
+        </div>
+
+        <!-- ITEM: Mendoan -->
+        <div class="menu-item" data-id="mendoan" data-price="5000">
+          <div class="menu-left">
+            <div class="food-thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpTuRcGJZh149jQ2ACWV6F6eEoEqnf90jjPg&s" height="70px"></div>
+            <div>
+              <div style="font-weight:700">Mendoan</div>
+              <div class="muted">Rp 5.000</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn ghost" data-action="decrease">-</button>
+            <input class="qty" type="number" min="0" value="0" data-qty />
+            <button class="btn" data-action="increase">+</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="clear" class="btn ghost">Kosongkan</button>
+          <button id="addAll" class="btn">Tambahkan Semua 1</button>
+        </div>
+
+      </section>
+
+      <aside class="card summary">
+        <h3>Ringkasan Pesanan</h3>
+        <div id="cartList" style="min-height:120px"></div>
+        <div class="line"><div class="muted">Subtotal</div><div id="subtotal">Rp 0</div></div>
+        <div class="line"><div class="muted">Biaya Antar</div><div id="delivery">Rp 5.000</div></div>
+        <div class="line total"><div>Total</div><div id="total">Rp 0</div></div>
+
+        <hr style="margin:12px 0">
+        <h4>Data Pelanggan</h4>
+        <div style="display:grid;gap:8px">
+          <input type="text" id="custName" placeholder="Nama lengkap" />
+          <input type="tel" id="custPhone" placeholder="Nomor HP" />
+          <textarea id="custAddress" rows="2" placeholder="Alamat / catatan (opsional)"></textarea>
+        </div>
+
+        <h4 style="margin-top:12px">Metode Pembayaran</h4>
+        <div class="payment-methods">
+          <label><input type="radio" name="pay" value="cod" checked> Bayar di tempat (COD)</label>
+          <label><input type="radio" name="pay" value="transfer"> Transfer Bank</label>
+          <label><input type="radio" name="pay" value="ewallet"> E-Wallet</label>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="pay-btn" id="payNow">Bayar / Selesaikan Pesanan</button>
+        </div>
+
+        <div id="msg" class="muted" style="margin-top:10px"></div>
+      </aside>
+    </div>
+
+    <footer><small>© 2025 Warung Makan Bijixs | Dibuat oleh Syafa</small></footer>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center">
+    <div style="background:white;padding:18px;border-radius:12px;max-width:420px;width:94%;box-shadow:0 10px 30px rgba(0,0,0,0.2)">
+      <h3 style="margin-top:0">Struk Pesanan</h3>
+      <div id="receipt"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button class="btn ghost" id="closeModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utility
+    const formatRp = v => 'Rp ' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+
+    const items = Array.from(document.querySelectorAll('.menu-item')).map(el=>({
+      id: el.getAttribute('data-id'),
+      price: Number(el.getAttribute('data-price')),
+      el,
+      qtyInput: el.querySelector('[data-qty]')
+    }))
+
+    function updateCart(){
+      const cartList = document.getElementById('cartList')
+      cartList.innerHTML = ''
+      let subtotal = 0
+      items.forEach(it=>{
+        const qty = Number(it.qtyInput.value||0)
+        if(qty>0){
+          const line = document.createElement('div')
+          line.className = 'line'
+          line.innerHTML = `<div>${capitalize(it.id)} x ${qty}</div><div>${formatRp(it.price*qty)}</div>`
+          cartList.appendChild(line)
+          subtotal += it.price*qty
+        }
+      })
+      document.getElementById('subtotal').textContent = formatRp(subtotal)
+      const delivery = subtotal>0?5000:0
+      document.getElementById('delivery').textContent = formatRp(delivery)
+      const total = subtotal + delivery
+      document.getElementById('total').textContent = formatRp(total)
+    }
+
+    function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1) }
+
+    // attach buttons
+    items.forEach(it=>{
+      it.el.addEventListener('click', e=>{
+        const action = e.target.getAttribute('data-action')
+        if(!action) return
+        let qty = Number(it.qtyInput.value||0)
+        if(action==='increase') qty++
+        if(action==='decrease') qty = Math.max(0, qty-1)
+        it.qtyInput.value = qty
+        updateCart()
+      })
+      it.qtyInput.addEventListener('change', ()=>{
+        if(Number(it.qtyInput.value)<0) it.qtyInput.value = 0
+        updateCart()
+      })
+    })
+
+    document.getElementById('clear').addEventListener('click', ()=>{
+      items.forEach(it=>it.qtyInput.value = 0)
+      updateCart()
+    })
+
+    document.getElementById('addAll').addEventListener('click', ()=>{
+      items.forEach(it=>it.qtyInput.value = 1)
+      updateCart()
+    })
+
+    document.getElementById('payNow').addEventListener('click', ()=>{
+      const name = document.getElementById('custName').value.trim()
+      const phone = document.getElementById('custPhone').value.trim()
+      const address = document.getElementById('custAddress').value.trim()
+      const payMethod = document.querySelector('input[name="pay"]:checked').value
+
+      // basic validation
+      if(!name || !phone){
+        document.getElementById('msg').textContent = 'Isi nama dan nomor HP terlebih dahulu.'
+        return
+      }
+      // collect cart
+      const order = items.map(it=>({id:it.id,qty: Number(it.qtyInput.value||0), price: it.price})).filter(x=>x.qty>0)
+      if(order.length===0){
+        document.getElementById('msg').textContent = 'Keranjang kosong. Pilih minimal 1 menu.'
+        return
+      }
+
+      // prepare receipt
+      let subtotal = order.reduce((s,o)=>s+o.qty*o.price,0)
+      const delivery = subtotal>0?5000:0
+      const total = subtotal + delivery
+
+      let html = `<div><strong>Nama:</strong> ${escapeHtml(name)}<br><strong>HP:</strong> ${escapeHtml(phone)}<br><strong>Alamat:</strong> ${escapeHtml(address||'-')}<br><strong>Metode:</strong> ${payMethod.toUpperCase()}</div><hr>`
+      html += '<div>'
+      order.forEach(o=> html += `<div style="display:flex;justify-content:space-between;margin:4px 0">${capitalize(o.id)} x ${o.qty}<span>${formatRp(o.qty*o.price)}</span></div>`)
+      html += `</div><hr><div style="display:flex;justify-content:space-between"><div>Subtotal</div><div>${formatRp(subtotal)}</div></div>`
+      html += `<div style="display:flex;justify-content:space-between"><div>Biaya Antar</div><div>${formatRp(delivery)}</div></div>`
+      html += `<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px"><div>Total</div><div>${formatRp(total)}</div></div>`
+
+      document.getElementById('receipt').innerHTML = html
+      // show modal
+      const modal = document.getElementById('modal')
+      modal.style.display = 'flex'
+
+      // simulate payment process for non-COD
+      if(payMethod !== 'cod'){
+        document.getElementById('msg').textContent = 'Petunjuk: lakukan pembayaran sesuai metode yang Anda pilih. Ini demo, tidak ada transaksi nyata.'
+      } else {
+        document.getElementById('msg').textContent = 'Pesanan dicatat. Bayar saat kurir datang (COD).'
+      }
+    })
+
+    document.getElementById('closeModal').addEventListener('click', ()=>{
+      document.getElementById('modal').style.display = 'none'
+      // optionally clear cart and form after completion
+      items.forEach(it=>it.qtyInput.value = 0)
+      document.getElementById('custName').value = ''
+      document.getElementById('custPhone').value = ''
+      document.getElementById('custAddress').value = ''
+      updateCart()
+    })
+
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // init
+    updateCart()
+  </script>
+</body>
+</html>
